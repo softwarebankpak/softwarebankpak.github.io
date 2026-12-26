@@ -16,7 +16,7 @@
         {
           "@type": "SoftwareApplication",
           "name": "Software Bank Pak POS System",
-          "operatingSystem": "Windows 7, Windows 10, Windows 11, Android, iOS",
+          "operatingSystem": "Windows 7, Windows 10, Windows 11, Android",
           "applicationCategory": "BusinessApplication",
           "offers": {
             "@type": "Offer",
@@ -27,7 +27,7 @@
           "provider": {
             "@type": "Organization",
             "name": "Software Bank Pak",
-            "telephone": "+92-323-4804460",
+            "telephone": "+92 323 4804460",
             "areaServed": "Pakistan"
           },
           "featureList": "Offline & Online Billing, FBR Tier-1 Integration, PRA Punjab, KPRA, SRB QR Code Invoicing, KOT Kitchen Display, Barcode & IMEI Tracking, Udhaar Khata, Inventory & Stock Control"
@@ -66,171 +66,6 @@
     </script>
 
     <style>
-        :root {
-            --primary: #14532d;
-            --accent: #15803d;
-            --green: #22c55e;
-            --lime: #22c55e;
-            --bg: #f0fdf4;
-            --card: #ffffff;
-            --text: #16351f;
-            --muted: #587061;
-            --line: #d9f2df;
-            --shadow: 0 18px 45px rgba(21, 128, 61, .10);
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-        body {
-            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background: linear-gradient(180deg, #f7fff9 0%, var(--bg) 55%, #ffffff 100%);
-            color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased;
-        }
-        header {
-            background: rgba(20, 83, 45, .97); color: #fff; padding: 17px max(5%, calc((100% - 1280px)/2));
-            display: flex; justify-content: space-between; align-items: center; gap: 24px;
-            position: sticky; top: 0; z-index: 100; backdrop-filter: blur(16px);
-            box-shadow: 0 8px 30px rgba(15, 35, 18, .16); border-bottom: 1px solid rgba(34,197,94,.28);
-        }
-        .logo { font-size: 1.45rem; font-weight: 900; letter-spacing: -.7px; white-space: nowrap; }
-        .logo span { color: var(--green); }
-        nav { display: flex; align-items: center; gap: 9px; }
-        nav a { color: #dcfce7; text-decoration: none; margin-left: 0; padding: 9px 14px; border-radius: 999px; font-size: .92rem; font-weight: 650; transition: .25s ease; }
-        nav a:hover { color: var(--primary); background: var(--green); }
-        .hero {
-            position: relative; overflow: hidden; isolation: isolate;
-            background: radial-gradient(ellipse at 12% 10%, rgba(34,197,94,.26), transparent 34%), radial-gradient(ellipse at 88% 90%, rgba(34,197,94,.22), transparent 32%), linear-gradient(135deg, #14532d 0%, #166534 55%, #15803d 100%);
-            color: #fff; padding: clamp(76px, 9vw, 122px) 5% clamp(82px, 9vw, 118px); text-align: center;
-        }
-        .hero:before, .hero:after { content: ""; position: absolute; z-index: -1; border: 1px solid rgba(220,252,231,.22); border-radius: 50%; pointer-events: none; }
-        .hero:before { width: 430px; height: 430px; top: -270px; right: -90px; box-shadow: 0 0 0 38px rgba(34,197,94,.06), 0 0 0 80px rgba(126,217,87,.025); }
-        .hero:after { width: 330px; height: 330px; bottom: -250px; left: -90px; box-shadow: 0 0 0 34px rgba(34,197,94,.06); }
-        .badge { display: inline-flex; align-items: center; background: rgba(126,217,87,.13); border: 1px solid rgba(187,247,208,.48); color: #dcfce7; padding: 8px 17px; border-radius: 999px; font-size: .84rem; font-weight: 750; letter-spacing: .25px; margin-bottom: 23px; }
-        .hero h1 { font-size: clamp(2.15rem, 5vw, 3.65rem); max-width: 980px; margin: 0 auto 20px; line-height: 1.13; letter-spacing: -1.7px; font-weight: 850; text-wrap: balance; }
-        .hero p { font-size: clamp(1rem, 1.6vw, 1.13rem); color: #e2f8e8; max-width: 790px; margin: 0 auto 34px; line-height: 1.85; }
-        .cta-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-        .btn { padding: 14px 24px; border-radius: 12px; font-weight: 800; text-decoration: none; font-size: .98rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform .25s ease, box-shadow .25s ease, background .25s ease; }
-        .btn:hover { transform: translateY(-3px); }
-        .btn-whatsapp { background: var(--green); color: #14532d; box-shadow: 0 10px 28px rgba(34,197,94,.26); }
-        .btn-whatsapp:hover { background: #4ade80; box-shadow: 0 14px 34px rgba(34,197,94,.34); }
-        .btn-outline { border: 1px solid rgba(226,244,218,.55); color: #fff; background: rgba(255,255,255,.045); }
-        .btn-outline:hover { background: rgba(255,255,255,.13); }
-        .container { max-width: 1240px; margin: 0 auto; padding: clamp(48px, 6vw, 76px) 5%; }
-        .section-title { font-size: clamp(1.55rem, 3vw, 2.15rem); margin-bottom: 9px; color: var(--primary); letter-spacing: -.7px; line-height: 1.25; font-weight: 850; }
-        .section-sub { color: var(--muted); margin-bottom: 30px; font-size: 1.02rem; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 22px; margin-bottom: 64px; }
-        .card { position: relative; overflow: hidden; background: var(--card); padding: 28px; border-radius: 20px; border: 1px solid var(--line); box-shadow: 0 5px 18px rgba(30,60,25,.045); transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease; }
-        .card:before { content: ""; position: absolute; inset: 0 auto auto 0; height: 4px; width: 100%; background: linear-gradient(90deg, var(--green), #86efac); transform: scaleX(0); transform-origin: left; transition: transform .28s ease; }
-        .card:hover { transform: translateY(-7px); border-color: #86efac; box-shadow: var(--shadow); }
-        .card:hover:before { transform: scaleX(1); }
-        .card h3 { font-size: 1.16rem; margin-bottom: 10px; color: var(--primary); line-height: 1.35; font-weight: 800; }
-        .card p { font-size: .96rem; color: var(--muted); margin-bottom: 18px; }
-        .card a { color: #15803d; font-weight: 800; text-decoration: none; font-size: .92rem; display: inline-flex; align-items: center; gap: 5px; }
-        .card a:hover { color: #166534; text-decoration: underline; text-underline-offset: 4px; }
-        .ai-box { position: relative; background: linear-gradient(120deg, #ecfdf3, #f7fff9); border: 1px solid #bbf7d0; border-left: 5px solid var(--green); padding: clamp(24px, 4vw, 34px); border-radius: 18px; margin-bottom: 58px; box-shadow: 0 12px 32px rgba(45,91,30,.055); }
-        .ai-box h2 { font-size: 1.42rem; color: #166534; margin-bottom: 9px; letter-spacing: -.35px; }
-        .ai-box p { color: #4b6353; }
-        table { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border-radius: 16px; overflow: hidden; margin: 24px 0 64px; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(30,60,25,.06); }
-        th, td { padding: 17px 18px; text-align: left; border-bottom: 1px solid #e5f5e9; font-size: .94rem; }
-        th { background: #dcfce7; color: #14532d; font-weight: 800; }
-        tr:last-child td { border-bottom: 0; }
-        tbody tr { transition: background .2s ease; }
-        tbody tr:hover { background: #f0fdf4; }
-        .faq-item { background: #fff; padding: 23px 25px; border-radius: 16px; border: 1px solid var(--line); margin-bottom: 15px; box-shadow: 0 5px 18px rgba(30,60,25,.035); transition: border-color .2s ease, transform .2s ease; }
-        .faq-item:hover { border-color: #86efac; transform: translateX(3px); }
-        .faq-item h3 { font-size: 1.06rem; margin-bottom: 7px; color: var(--primary); font-weight: 800; }
-        .faq-item p { color: var(--muted); }
-        footer { background: #14532d; color: #c7e8d0; padding: 58px 5% 25px; margin-top: 35px; border-top: 5px solid var(--green); }
-        .footer-links { max-width: 1240px; margin: 0 auto 36px; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 38px; }
-        .footer-links h4 { color: #f0fdf4; margin-bottom: 14px; font-size: 1.08rem; }
-        .footer-links p { line-height: 1.8; }
-        .footer-links a { display: block; color: #d1fae0; text-decoration: none; margin-bottom: 9px; font-size: .92rem; transition: color .2s ease, transform .2s ease; }
-        .footer-links a:hover { color: var(--green); transform: translateX(3px); }
-        footer > p { border-top: 1px solid rgba(255,255,255,.12); padding-top: 20px; color: #a7d8b5; }
-        .float-wa { position: fixed; bottom: 22px; right: 22px; background: var(--green); color: #14532d; padding: 14px 21px; border-radius: 999px; font-weight: 850; text-decoration: none; box-shadow: 0 8px 28px rgba(28,63,18,.25); z-index: 999; transition: transform .2s ease, box-shadow .2s ease; }
-        .float-wa:hover { transform: translateY(-4px); box-shadow: 0 13px 32px rgba(28,63,18,.32); }
-        a:focus-visible { outline: 3px solid #4ade80; outline-offset: 4px; }
-        @media (max-width: 900px) { .footer-links { grid-template-columns: 1fr 1fr; } }
-        @media (max-width: 768px) {
-            header { padding: 14px 5%; }
-            .logo { font-size: 1.25rem; }
-            nav { display: none; }
-            .hero { padding: 70px 6% 76px; }
-            .hero h1 { font-size: clamp(1.9rem, 8vw, 2.65rem); letter-spacing: -1px; }
-            .container { padding: 48px 5%; }
-            .grid { gap: 16px; margin-bottom: 48px; }
-            .card { padding: 23px; }
-            table { display: block; overflow-x: auto; white-space: nowrap; }
-            th, td { padding: 13px 14px; }
-            .footer-links { grid-template-columns: 1fr; gap: 27px; }
-            .float-wa { right: 14px; bottom: 14px; padding: 12px 17px; font-size: .9rem; }
-        }
-        @media (prefers-reduced-motion: reduce) { *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
-
-        /* White + Parrot Green visual theme */
-        :root {
-            --primary: #16a34a; --accent: #16a34a; --green: #16a34a; --lime: #16a34a;
-            --bg: #ffffff; --card: #ffffff; --text: #15803d; --muted: #398653;
-            --line: #d9f2df; --shadow: 0 18px 45px rgba(22,163,74,.09);
-        }
-        body { background: #ffffff; color: #15803d; }
-        header { background: #ffffff; color: #16a34a; border-bottom: 1px solid #d9f2df; box-shadow: 0 5px 24px rgba(22,163,74,.07); }
-        .logo, .logo span { color: #16a34a; }
-        nav a { color: #15803d; }
-        nav a:hover { color: #ffffff; background: #16a34a; }
-        .hero { background: #ffffff; color: #16a34a; border-bottom: 1px solid #e5f5e9; }
-        .hero:before, .hero:after { border-color: rgba(22,163,74,.12); box-shadow: 0 0 0 38px rgba(22,163,74,.025); }
-        .badge { background: #f0fdf4; border: 1px solid #bbf7d0; color: #15803d; }
-        .hero h1, .hero p { color: #15803d; }
-        .btn-whatsapp { background: #16a34a; color: #ffffff; }
-        .btn-whatsapp:hover { background: #15803d; }
-        .btn-outline { border: 2px solid #16a34a; color: #15803d; background: #ffffff; }
-        .btn-outline:hover { background: #f0fdf4; }
-        .section-title, .card h3, .ai-box h2, .faq-item h3 { color: #15803d; }
-        .card, .faq-item, table { background: #ffffff; }
-        .card a, .footer-links a { color: #16a34a; }
-        .ai-box { background: #f7fff9; border-color: #bbf7d0; border-left-color: #16a34a; }
-        .ai-box p, .card p, .faq-item p, .section-sub { color: #398653; }
-        th { background: #f0fdf4; color: #15803d; }
-        tbody tr:hover { background: #f7fff9; }
-        footer { background: #ffffff; color: #398653; border-top: 2px solid #16a34a; box-shadow: 0 -5px 24px rgba(22,163,74,.04); }
-        .footer-links h4, footer > p, .footer-links a { color: #15803d; }
-        footer > p { border-top-color: #d9f2df; }
-        .float-wa { background: #16a34a; color: #ffffff; }
-        a:focus-visible { outline-color: #16a34a; }
-    
-        /* White + warm light-orange theme */
-        :root {
-            --primary: #B85F1D; --accent: #D9772B; --green: #F0A35E; --lime: #F0A35E;
-            --bg: #FFFFFF; --card: #FFFFFF; --text: #A9541B; --muted: #9A7257;
-            --line: #F6DDC8; --shadow: 0 18px 45px rgba(194, 111, 48, .10);
-        }
-        body { background: #FFFFFF; color: #B85F1D; }
-        header { background: #FFFFFF; color: #B85F1D; border-bottom: 1px solid #F6DDC8; box-shadow: 0 5px 24px rgba(194,111,48,.07); }
-        .logo, .logo span { color: #D9772B; }
-        nav a { color: #A9541B; }
-        nav a:hover { color: #FFFFFF; background: #E9954D; }
-        .hero { background: linear-gradient(180deg, #FFFFFF 0%, #FFF9F3 100%); color: #B85F1D; border-bottom: 1px solid #F6DDC8; }
-        .badge { background: #FFF2E6; border: 1px solid #F4CBA8; color: #B85F1D; }
-        .hero h1, .hero p { color: #A9541B; }
-        .btn-whatsapp, .float-wa { background: #E9954D; color: #FFFFFF; box-shadow: 0 9px 25px rgba(217,119,43,.20); }
-        .btn-whatsapp:hover, .float-wa:hover { background: #D9772B; }
-        .btn-outline { border: 2px solid #E9954D; color: #B85F1D; background: #FFFFFF; }
-        .btn-outline:hover { background: #FFF2E6; }
-        .section-title, .card h3, .ai-box h2, .faq-item h3 { color: #B85F1D; }
-        .card, .faq-item, table { background: #FFFFFF; border-color: #F6DDC8; }
-        .card:before { background: linear-gradient(90deg, #E9954D, #F7C99F); }
-        .card:hover, .faq-item:hover { border-color: #EFB783; }
-        .card a, .footer-links a { color: #D9772B; }
-        .ai-box { background: #FFF8F1; border-color: #F4CBA8; border-left-color: #E9954D; }
-        .ai-box p, .card p, .faq-item p, .section-sub { color: #9A7257; }
-        th { background: #FFF0E2; color: #A9541B; }
-        th, td { border-bottom-color: #F6DDC8; }
-        tbody tr:hover { background: #FFFAF5; }
-        footer { background: #FFFFFF; color: #9A7257; border-top: 2px solid #E9954D; box-shadow: 0 -5px 24px rgba(194,111,48,.04); }
-        .footer-links h4, footer > p, .footer-links a { color: #A9541B; }
-        footer > p { border-top-color: #F6DDC8; }
-        a:focus-visible { outline-color: #D9772B; }
-    
         /* Final refinement: pure-white canvas with softer orange accents */
         :root {
             --primary: #263238;
@@ -244,31 +79,97 @@
             --line: #F1DCCB;
             --shadow: 0 16px 38px rgba(38, 50, 56, .07);
         }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; scroll-padding-top: 90px; }
         html, body, header, .hero, .container, footer { background: #FFFFFF !important; }
-        body { color: #263238; }
+        body {
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: #263238;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
         header {
             color: #263238;
+            padding: 17px max(5%, calc((100% - 1280px)/2));
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
             border-bottom: 1px solid #F1DCCB;
             box-shadow: 0 5px 22px rgba(38,50,56,.05);
         }
+        .logo { font-size: 1.45rem; font-weight: 900; letter-spacing: -.7px; white-space: nowrap; }
         .logo, .logo span { color: #D9823B; }
-        nav a { color: #45525A; }
+        nav { display: flex; align-items: center; gap: 9px; }
+        nav a { color: #45525A; text-decoration: none; padding: 9px 14px; border-radius: 999px; font-size: .92rem; font-weight: 650; transition: .25s ease; }
         nav a:hover { color: #FFFFFF; background: #E89A55; }
         .hero {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
             color: #263238;
+            padding: clamp(76px, 9vw, 122px) 5% clamp(82px, 9vw, 118px);
+            text-align: center;
             border-bottom: 1px solid #F1DCCB;
         }
         .hero:before, .hero:after {
-            border-color: rgba(232,154,85,.12);
+            content: "";
+            position: absolute;
+            z-index: -1;
+            border: 1px solid rgba(232,154,85,.12);
+            border-radius: 50%;
+            pointer-events: none;
             box-shadow: 0 0 0 38px rgba(232,154,85,.025);
         }
+        .hero:before { width: 430px; height: 430px; top: -270px; right: -90px; }
+        .hero:after { width: 330px; height: 330px; bottom: -250px; left: -90px; }
         .badge {
+            display: inline-flex;
+            align-items: center;
             background: #FFF7F0;
             border: 1px solid #F1DCCB;
             color: #A95F28;
+            padding: 8px 17px;
+            border-radius: 999px;
+            font-size: .84rem;
+            font-weight: 750;
+            letter-spacing: .25px;
+            margin-bottom: 23px;
         }
-        .hero h1 { color: #263238; }
-        .hero p { color: #66727A; }
+        .hero h1 {
+            font-size: clamp(2.15rem, 5vw, 3.65rem);
+            max-width: 980px;
+            margin: 0 auto 20px;
+            line-height: 1.13;
+            letter-spacing: -1.7px;
+            font-weight: 850;
+            color: #263238;
+            text-wrap: balance;
+        }
+        .hero p {
+            font-size: clamp(1rem, 1.6vw, 1.13rem);
+            color: #66727A;
+            max-width: 790px;
+            margin: 0 auto 34px;
+            line-height: 1.85;
+        }
+        .cta-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-weight: 800;
+            text-decoration: none;
+            font-size: .98rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+        }
+        .btn:hover { transform: translateY(-3px); }
         .btn-whatsapp {
             background: #E89A55;
             color: #FFFFFF;
@@ -281,42 +182,138 @@
             background: #FFFFFF;
         }
         .btn-outline:hover { background: #FFF7F0; }
-        .section-title, .card h3, .ai-box h2, .faq-item h3 { color: #263238; }
-        .section-sub, .card p, .faq-item p, .ai-box p { color: #66727A; }
-        .card, .faq-item, table, .ai-box { background: #FFFFFF !important; }
-        .card, .faq-item, table { border-color: #F1DCCB; }
-        .card:before { background: linear-gradient(90deg, #E89A55, #F7C99F); }
-        .card a, .footer-links a { color: #C87535; }
-        .card a:hover, .footer-links a:hover { color: #A95F28; }
+        .container { max-width: 1240px; margin: 0 auto; padding: clamp(48px, 6vw, 76px) 5%; }
+        .section-title {
+            font-size: clamp(1.55rem, 3vw, 2.15rem);
+            margin-bottom: 9px;
+            color: #263238;
+            letter-spacing: -.7px;
+            line-height: 1.25;
+            font-weight: 850;
+        }
+        .section-sub { color: #66727A; margin-bottom: 30px; font-size: 1.02rem; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 22px;
+            margin-bottom: 64px;
+        }
+        .card {
+            position: relative;
+            overflow: hidden;
+            background: #FFFFFF !important;
+            padding: 28px;
+            border-radius: 20px;
+            border: 1px solid #F1DCCB;
+            box-shadow: 0 5px 18px rgba(38,50,56,.04);
+            transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+        }
+        .card:before {
+            content: "";
+            position: absolute;
+            inset: 0 auto auto 0;
+            height: 4px;
+            width: 100%;
+            background: linear-gradient(90deg, #E89A55, #F7C99F);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .28s ease;
+        }
+        .card:hover { transform: translateY(-7px); border-color: #EFB783; box-shadow: var(--shadow); }
+        .card:hover:before { transform: scaleX(1); }
+        .card h3 { font-size: 1.16rem; margin-bottom: 10px; color: #263238; line-height: 1.35; font-weight: 800; }
+        .card p { font-size: .96rem; color: #66727A; margin-bottom: 18px; }
+        .card a { color: #C87535; font-weight: 800; text-decoration: none; font-size: .92rem; display: inline-flex; align-items: center; gap: 5px; }
+        .card a:hover { color: #A95F28; text-decoration: underline; text-underline-offset: 4px; }
         .ai-box {
+            position: relative;
+            background: #FFF8F1;
             border: 1px solid #F1DCCB;
             border-left: 5px solid #E89A55;
+            padding: clamp(24px, 4vw, 34px);
+            border-radius: 18px;
+            margin-bottom: 58px;
             box-shadow: 0 8px 24px rgba(38,50,56,.04);
         }
-        th { background: #FFF7F0; color: #263238; }
+        .ai-box h2 { font-size: 1.42rem; color: #263238; margin-bottom: 9px; letter-spacing: -.35px; }
+        .ai-box p { color: #66727A; }
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: #FFFFFF !important;
+            border-radius: 16px;
+            overflow: hidden;
+            margin: 24px 0 64px;
+            border: 1px solid #F1DCCB;
+            box-shadow: 0 10px 30px rgba(38,50,56,.06);
+        }
+        th, td { padding: 17px 18px; text-align: left; border-bottom: 1px solid #F1DCCB; font-size: .94rem; }
+        th { background: #FFF7F0; color: #263238; font-weight: 800; }
+        tr:last-child td { border-bottom: 0; }
+        tbody tr { transition: background .2s ease; }
         tbody tr:hover { background: #FFFCF9; }
+        .faq-item {
+            background: #FFFFFF !important;
+            padding: 23px 25px;
+            border-radius: 16px;
+            border: 1px solid #F1DCCB;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 18px rgba(38,50,56,.035);
+            transition: border-color .2s ease, transform .2s ease;
+        }
+        .faq-item:hover { border-color: #EFB783; transform: translateX(3px); }
+        .faq-item h3 { font-size: 1.06rem; margin-bottom: 7px; color: #263238; font-weight: 800; }
+        .faq-item p { color: #66727A; }
         footer {
             background: #FFFFFF !important;
             color: #66727A;
+            padding: 58px 5% 25px;
+            margin-top: 35px;
             border-top: 2px solid #E89A55;
             box-shadow: 0 -5px 22px rgba(38,50,56,.035);
         }
-        .footer-links h4, footer > p { color: #263238; }
-        .footer-links a { color: #66727A; }
-        footer > p { border-top-color: #F1DCCB; }
+        .footer-links {
+            max-width: 1240px;
+            margin: 0 auto 36px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 38px;
+        }
+        .footer-links h4 { color: #263238; margin-bottom: 14px; font-size: 1.08rem; }
+        .footer-links p { line-height: 1.8; }
+        .footer-links a { display: block; color: #66727A; text-decoration: none; margin-bottom: 9px; font-size: .92rem; transition: color .2s ease, transform .2s ease; }
+        .footer-links a:hover { color: #A95F28; transform: translateX(3px); }
+        footer > p { border-top: 1px solid #F1DCCB; padding-top: 20px; color: #66727A; }
         .float-wa {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
             background: #E89A55;
             color: #FFFFFF;
+            padding: 14px 21px;
+            border-radius: 999px;
+            font-weight: 850;
+            text-decoration: none;
             box-shadow: 0 8px 24px rgba(38,50,56,.16);
+            z-index: 999;
+            transition: transform .2s ease, box-shadow .2s ease;
         }
-        a:focus-visible { outline-color: #E89A55; }
+        .float-wa:hover { transform: translateY(-4px); box-shadow: 0 13px 32px rgba(38,50,56,.2); }
+        a:focus-visible { outline: 3px solid #E89A55; outline-offset: 4px; }
+        @media (max-width: 900px) { .footer-links { grid-template-columns: 1fr 1fr; } }
         @media (max-width: 768px) {
-            .hero h1 { font-size: clamp(1.85rem, 7.5vw, 2.55rem); }
+            header { padding: 14px 5%; }
+            .logo { font-size: 1.25rem; }
+            nav { display: none; }
+            .hero { padding: 70px 6% 76px; }
+            .hero h1 { font-size: clamp(1.85rem, 7.5vw, 2.55rem); letter-spacing: -1px; }
+            .container { padding: 48px 5%; }
+            .grid { gap: 16px; margin-bottom: 48px; }
             .cta-group { align-items: stretch; }
             .cta-group .btn { width: 100%; }
             .float-wa { max-width: calc(100vw - 28px); }
         }
-
     </style>
 </head>
 <body>
@@ -333,102 +330,82 @@
 <section class="hero">
     <div class="badge">#1 Offline &amp; Cloud POS Software in Pakistan</div>
     <h1>Best POS &amp; Billing Software in Pakistan for Restaurants, Fast Food, Kiryana &amp; Retail Stores</h1>
-    <p>Dukan ka hisab kitab, thermal receipt billing, stock control, barcode scanning, aur FBR / PRA / KPRA / SRB QR code integration—ab aik hi software mein. Windows 7/10/11 aur Android Tablet par offline aur online chalayein.</p>
+    <p>Dukan ka hisab kitab, thermal receipt billing, stock control, barcode scanning, aur FBR / PRA / KPRA / SRB integration. Windows 7/10/11 aur Android Tablet par offline aur online chalayein.</p>
     <div class="cta-group">
-        <a class="btn btn-whatsapp" href="https://wa.me/923234804460?text=Assalam-o-Alaikum%20Software%20Bank%20Pak,%20mujhe%20POS%20software%20ka%20free%20demo%20chahiye">WhatsApp Free Demo: 0323-4804460</a>
-        <a class="btn btn-outline" href="#solutions">Explore All Business POS</a>
+        <a class="btn btn-whatsapp" href="https://wa.me/923234804460?text=Assalam-o-Alaikum%20Software%20Bank%20Pak,%20mujhe%20POS%20software%20ka%20free%20demo%20chahiye">WhatsApp Free Demo: +92 323 4804460</a>
+        <a class="btn btn-outline" href="#pricing">See Pricing</a>
     </div>
 </section>
 
 <div class="container">
-    <div class="ai-box">
-        <h2>What is Software Bank Pak POS System?</h2>
-        <p><strong>Software Bank Pak</strong> is an all-in-one Point of Sale (POS) and shop billing software designed specifically for Pakistani businesses. Whether you run a <strong>kiryana store, general store, fast food restaurant, cafe, pharmacy, mobile shop, garments boutique, or wholesale distribution</strong>, it automates daily sales, udhaar khata, inventory expiry, kitchen KOT slips, and government tax invoicing (FBR Tier-1, PRA, KPRA, SRB) with full offline support.</p>
-    </div>
+    <section id="solutions">
+        <h2 class="section-title">POS Solutions</h2>
+        <p class="section-sub">Har business ke liye mukammal POS software</p>
+        <div class="grid">
+            <div class="card">
+                <h3>Dukan &amp; Kiryana Store</h3>
+                <p>Dukan ka hisab kitab, udhaar khata, stock control aur thermal billing.</p>
+                <a href="/dukan-hisab-kitab-software/">Learn More</a>
+            </div>
+            <div class="card">
+                <h3>Restaurant &amp; Fast Food</h3>
+                <p>KOT kitchen display, table management aur fast billing.</p>
+                <a href="/restaurant-fast-food-pos/">Learn More</a>
+            </div>
+            <div class="card">
+                <h3>Pharmacy &amp; Medical Store</h3>
+                <p>Expiry management, batch tracking aur medical store billing.</p>
+                <a href="/pharmacy-medical-store-pos/">Learn More</a>
+            </div>
+            <div class="card">
+                <h3>Retail, Garments &amp; Mobile</h3>
+                <p>Barcode, IMEI tracking aur retail garments billing.</p>
+                <a href="/retail-garments-mobile-pos/">Learn More</a>
+            </div>
+        </div>
+    </section>
 
-    <h2 class="section-title" id="solutions">Har Business Type ke Liye Dedicated POS Software</h2>
-    <p class="section-sub">Apne karobar ke mutabiq specialized billing aur inventory software select karein:</p>
+    <section id="pricing">
+        <h2 class="section-title">POS Software Price in Pakistan: Lifetime vs Monthly Plans</h2>
+        <p class="section-sub">Hum har choti aur badi dukan ke budget ke mutabiq one-time lifetime license aur monthly plans dete hain:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Plan Type</th>
+                    <th>Best For</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Monthly Plan</td>
+                    <td>Small Shops &amp; Startups</td>
+                    <td><strong>PKR 2,999 / month</strong></td>
+                </tr>
+                <tr>
+                    <td>Lifetime License</td>
+                    <td>Tier-1 Restaurants &amp; Multi-Branch</td>
+                    <td><strong>One-Time Payment</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
 
-    <div class="grid">
-        <div class="card">
-            <h3>Dukan &amp; Kiryana Store Software</h3>
-            <p>Dukan ka hisab kitab, general store billing, udhaar khata, rozana ki sale, munshi register, atta chakki, khad beej, aur Urdu/English thermal parchi software.</p>
-            <a href="/dukan-hisab-kitab-software/">View Dukan &amp; Kiryana POS &rarr;</a>
+    <section id="faq">
+        <h2 class="section-title">Frequently Asked Questions (FAQs)</h2>
+        <div class="faq-item">
+            <h3>Which is the best POS billing software in Pakistan?</h3>
+            <p>Software Bank Pak is a leading POS billing software in Pakistan built for kiryana stores, restaurants, fast food, pharmacies, and retail shops.</p>
         </div>
-        <div class="card">
-            <h3>Restaurant &amp; Fast Food POS</h3>
-            <p>Dine-in table layout, takeaway, delivery, instant KOT kitchen display, pizza/burger/shawarma deals, bakery, cafe, aur Lahore/Karachi/Islamabad cloud POS.</p>
-            <a href="/restaurant-fast-food-pos/">View Restaurant &amp; Fast Food POS &rarr;</a>
+        <div class="faq-item">
+            <h3>What is the price of POS software in Pakistan?</h3>
+            <p>Plans start from PKR 2,999/month as well as one-time payment lifetime license packages.</p>
         </div>
-        <div class="card">
-            <h3>Pharmacy &amp; Medical Store POS</h3>
-            <p>Medicine batch &amp; expiry tracking, formula search, optical shop, cosmetics POS, clinic, hospital aur laboratory billing software.</p>
-            <a href="/pharmacy-medical-store-pos/">View Pharmacy &amp; Medical POS &rarr;</a>
+        <div class="faq-item">
+            <h3>Does Software Bank Pak support FBR, PRA, KPRA, and SRB integration?</h3>
+            <p>Yes, real-time FBR Tier-1 POS integration along with PRA Punjab, KPRA, and SRB automated tax calculation and official QR code printing on 80mm and 58mm receipts.</p>
         </div>
-        <div class="card">
-            <h3>Retail, Garments &amp; Mobile POS</h3>
-            <p>Supermarket barcode billing, garments &amp; boutique, shoes shop, mobile IMEI tracking, hardware, sanitary, paint, auto parts aur wholesale distribution.</p>
-            <a href="/retail-garments-mobile-pos/">View Retail &amp; Mobile POS &rarr;</a>
-        </div>
-        <div class="card">
-            <h3>FBR, PRA, KPRA &amp; SRB Tax POS</h3>
-            <p>Real-time FBR Tier-1 integration, PRA Punjab restaurant software, KPRA &amp; SRB QR code invoice generation aur automated tax calculation.</p>
-            <a href="/fbr-pra-kpra-srb-pos/">View Tax Integrated POS &rarr;</a>
-        </div>
-        <div class="card">
-            <h3>POS Machines &amp; Printer Packages</h3>
-            <p>All-in-one touch POS machine, Sunmi Android handheld, 80mm &amp; 58mm thermal bill printer, barcode scanner aur cash drawer packages in Pakistan.</p>
-            <a href="/pos-hardware-machine-price-pakistan/">Check Hardware Prices &rarr;</a>
-        </div>
-    </div>
-
-    <h2 class="section-title" id="pricing">POS Software Price in Pakistan: Lifetime vs Monthly Plans</h2>
-    <p class="section-sub">Hum har choti aur badi dukan ke budget ke mutabiq one-time lifetime license aur monthly plans dete hain:</p>
-
-    <table>
-        <thead>
-            <tr>
-                <th>Plan Type</th>
-                <th>Best For</th>
-                <th>Key Features Included</th>
-                <th>Pricing</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><strong>Starter Monthly Plan</strong></td>
-                <td>New Shops, Cafes &amp; Fast Food</td>
-                <td>Offline/Online Billing, Thermal Print, Stock &amp; Daily Profit Reports, WhatsApp Support</td>
-                <td><strong>PKR 2,999 / month</strong></td>
-            </tr>
-            <tr>
-                <td><strong>One-Time Lifetime License</strong></td>
-                <td>Kiryana, Pharmacy, Mart &amp; Retail</td>
-                <td>No Monthly Fee, Lifetime Activation on Windows PC, Barcode &amp; Udhaar Khata</td>
-                <td><strong>One-Time Payment</strong></td>
-            </tr>
-            <tr>
-                <td><strong>Enterprise &amp; Tax Pro</strong></td>
-                <td>Tier-1 Restaurants &amp; Multi-Branch</td>
-                <td>FBR / PRA / KPRA / SRB QR Code, Android Waiter Tablets, Owner Mobile Dashboard</td>
-                <td><strong>Custom Package</strong></td>
-            </tr>
-        </tbody>
-    </table>
-
-    <h2 class="section-title" id="faq">Frequently Asked Questions (FAQs)</h2>
-    <div class="faq-item">
-        <h3>Kya yeh POS software baghair internet (Offline) aur Windows 7/10 par chalta hai?</h3>
-        <p>Ji haan, Software Bank Pak 100% offline kaam karta hai. Internet band hone par bhi aap ka counter bill aur thermal print nahi rukta. Yeh Windows 7, Windows 10, Windows 11 PC aur Android tablets par smoothly chalta hai.</p>
-    </div>
-    <div class="faq-item">
-        <h3>Kya one-time payment wala lifetime license mil sakta hai jis mein mahana fee na ho?</h3>
-        <p>Ji bilkul, hum one-time payment par lifetime license POS software bhi dete hain jis ke baad aap ko koi mahana ya salana subscription fee nahi deni parti.</p>
-    </div>
-    <div class="faq-item">
-        <h3>Kya is mein FBR Tier-1, PRA Punjab, KPRA aur SRB ka QR code bill print hota hai?</h3>
-        <p>Ji haan, hamara software FBR, PRA, KPRA aur SRB ke real-time API system se integrated hai aur har paid bill par official QR code aur fiscal invoice number print karta hai.</p>
-    </div>
+    </section>
 </div>
 
 <footer>
@@ -436,7 +413,7 @@
         <div>
             <h4>Software Bank Pak</h4>
             <p style="font-size: 0.9rem;">Complete POS Software &amp; Billing Hardware Dealer across Gojra. Khanpur, Khanewal, Kohat, Muzaffargarh, Sadiqabad, Burewala, Jhelum, Mandi Bahauddin, Wah Cantt, Dera Ghazi Khan, Kasur, Gujranwala, Sargodha, Quetta, Hyderabad, Sialkot, Bahawalpur, Sukkur, Jhang, Sheikhupura, Gujrat, Larkana, Sahiwal, Okara, Lahore, Karachi, Islamabad, Faisalabad, Rawalpindi, Multan &amp; Peshawar.</p>
-            <p style="margin-top: 10px; color: #fff;"><strong>Call / WhatsApp: 0323-4804460</strong></p>
+            <p style="margin-top: 10px; color: #000000 !important;"><strong>Call / WhatsApp: +92 323 4804460</strong></p>
         </div>
         <div>
             <h4>Business POS Pages</h4>
@@ -453,13 +430,13 @@
         </div>
     </div>
     <p style="text-align: center; font-size: 0.9rem; margin-bottom: 10px;">
-  <strong>Dedicated Area Pages:</strong> 
-  <a href="pos-software-narowal-zafarwal.html">POS Software in Zafarwal, Dumthal, Narowal, Muridke Road &amp; Nankana Sahib</a>
-</p>
+        <strong>Dedicated Area Pages:</strong>
+        <a href="pos-software-narowal-zafarwal.html">POS Software in Zafarwal, Dumthal, Narowal, Muridke Road &amp; Nankana Sahib</a>
+    </p>
     <p style="text-align: center; font-size: 0.85rem;">&copy; 2026 Software Bank Pak. All Rights Reserved.</p>
 </footer>
 
-<a class="float-wa" href="https://wa.me/923234804460?text=Assalam-o-Alaikum,%20mujhe%20POS%20software%20ki%20details%20chahiye">WhatsApp: 0323-4804460</a>
+<a class="float-wa" href="https://wa.me/923234804460?text=Assalam-o-Alaikum,%20mujhe%20POS%20software%20ki%20details%20chahiye">WhatsApp: +92 323 4804460</a>
 
 </body>
 </html>
