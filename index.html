@@ -77,194 +77,106 @@
             --text: #263238;
             --muted: #66727A;
             --line: #F1DCCB;
-            --shadow: 0 16px 38px rgba(38, 50, 56, .07);
+            --shadow: 0 16px 38px rgba(38, 50, 56, .08);
+            --shadow-hover: 0 24px 48px rgba(38, 50, 56, .12);
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-        html, body, header, .hero, .container, footer { background: #FFFFFF !important; }
-        body {
-            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            color: #263238;
-            line-height: 1.7;
-            -webkit-font-smoothing: antialiased;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+        a { color: var(--accent); text-decoration: none; transition: color .2s ease; }
+        a:hover { color: #A95F28; }
+
         header {
-            color: #263238;
-            padding: 17px max(5%, calc((100% - 1280px)/2));
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 24px;
+            padding: 16px 5%;
+            background: rgba(255,255,255,.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--line);
             position: sticky;
             top: 0;
             z-index: 100;
-            border-bottom: 1px solid #F1DCCB;
-            box-shadow: 0 5px 22px rgba(38,50,56,.05);
         }
-        .logo { font-size: 1.45rem; font-weight: 900; letter-spacing: -.7px; white-space: nowrap; }
-        .logo, .logo span { color: #D9823B; }
-        nav { display: flex; align-items: center; gap: 9px; }
-        nav a { color: #45525A; text-decoration: none; padding: 9px 14px; border-radius: 999px; font-size: .92rem; font-weight: 650; transition: .25s ease; }
-        nav a:hover { color: #FFFFFF; background: #E89A55; }
+        .logo { font-size: 1.4rem; font-weight: 900; color: var(--primary); }
+        .logo span { color: var(--accent); }
+        nav a { margin-left: 24px; font-weight: 600; font-size: .92rem; color: var(--text); }
+        nav a:hover { color: var(--accent); }
+
         .hero {
-            position: relative;
-            overflow: hidden;
-            isolation: isolate;
-            color: #263238;
-            padding: clamp(76px, 9vw, 122px) 5% clamp(82px, 9vw, 118px);
             text-align: center;
-            border-bottom: 1px solid #F1DCCB;
+            padding: 80px 5% 90px;
+            background: linear-gradient(160deg, #FFF9F4 0%, #FFFFFF 50%, #FFF5EC 100%);
+            border-bottom: 2px solid var(--line);
         }
-        .hero:before, .hero:after {
-            content: "";
-            position: absolute;
-            z-index: -1;
-            border: 1px solid rgba(232,154,85,.12);
-            border-radius: 50%;
-            pointer-events: none;
-            box-shadow: 0 0 0 38px rgba(232,154,85,.025);
-        }
-        .hero:before { width: 430px; height: 430px; top: -270px; right: -90px; }
-        .hero:after { width: 330px; height: 330px; bottom: -250px; left: -90px; }
         .badge {
-            display: inline-flex;
-            align-items: center;
-            background: #FFF7F0;
-            border: 1px solid #F1DCCB;
+            display: inline-block;
+            background: #FFF1E3;
             color: #A95F28;
-            padding: 8px 17px;
+            padding: 7px 18px;
             border-radius: 999px;
-            font-size: .84rem;
-            font-weight: 750;
-            letter-spacing: .25px;
-            margin-bottom: 23px;
+            font-size: .82rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            border: 1px solid var(--line);
         }
         .hero h1 {
-            font-size: clamp(2.15rem, 5vw, 3.65rem);
-            max-width: 980px;
-            margin: 0 auto 20px;
-            line-height: 1.13;
-            letter-spacing: -1.7px;
-            font-weight: 850;
-            color: #263238;
-            text-wrap: balance;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 16px;
+            color: var(--primary);
+            letter-spacing: -1.5px;
         }
-        .hero p {
-            font-size: clamp(1rem, 1.6vw, 1.13rem);
-            color: #66727A;
-            max-width: 790px;
-            margin: 0 auto 34px;
-            line-height: 1.85;
-        }
+        .hero p { font-size: 1.08rem; color: var(--muted); max-width: 700px; margin: 0 auto 28px; }
         .cta-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
         .btn {
-            padding: 14px 24px;
-            border-radius: 12px;
-            font-weight: 800;
-            text-decoration: none;
-            font-size: .98rem;
             display: inline-flex;
             align-items: center;
-            justify-content: center;
             gap: 8px;
-            transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+            padding: 13px 28px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: .95rem;
+            transition: transform .2s ease, box-shadow .2s ease;
         }
-        .btn:hover { transform: translateY(-3px); }
+        .btn:hover { transform: translateY(-2px); }
         .btn-whatsapp {
             background: #E89A55;
             color: #FFFFFF;
             box-shadow: 0 9px 24px rgba(232,154,85,.22);
         }
         .btn-whatsapp:hover { background: #D9823B; }
-        .btn-outline {
-            border: 1.5px solid #E89A55;
-            color: #A95F28;
-            background: #FFFFFF;
-        }
+        .btn-outline { border: 1.5px solid #E89A55; color: #A95F28; background: #FFFFFF; }
         .btn-outline:hover { background: #FFF7F0; }
-        .container { max-width: 1240px; margin: 0 auto; padding: clamp(48px, 6vw, 76px) 5%; }
-        .section-title {
-            font-size: clamp(1.55rem, 3vw, 2.15rem);
-            margin-bottom: 9px;
-            color: #263238;
-            letter-spacing: -.7px;
-            line-height: 1.25;
-            font-weight: 850;
-        }
-        .section-sub { color: #66727A; margin-bottom: 30px; font-size: 1.02rem; }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
-            gap: 22px;
-            margin-bottom: 64px;
-        }
+
+        .container { max-width: 1240px; margin: 0 auto; padding: 56px 5%; }
+        .section-title { font-size: clamp(1.5rem, 3.5vw, 2.1rem); font-weight: 900; text-align: center; margin-bottom: 8px; color: var(--primary); }
+        .section-sub { text-align: center; color: var(--muted); margin-bottom: 36px; font-size: .98rem; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; margin-bottom: 56px; }
         .card {
-            position: relative;
-            overflow: hidden;
-            background: #FFFFFF !important;
-            padding: 28px;
-            border-radius: 20px;
-            border: 1px solid #F1DCCB;
-            box-shadow: 0 5px 18px rgba(38,50,56,.04);
-            transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
-        }
-        .card:before {
-            content: "";
-            position: absolute;
-            inset: 0 auto auto 0;
-            height: 4px;
-            width: 100%;
-            background: linear-gradient(90deg, #E89A55, #F7C99F);
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform .28s ease;
-        }
-        .card:hover { transform: translateY(-7px); border-color: #EFB783; box-shadow: var(--shadow); }
-        .card:hover:before { transform: scaleX(1); }
-        .card h3 { font-size: 1.16rem; margin-bottom: 10px; color: #263238; line-height: 1.35; font-weight: 800; }
-        .card p { font-size: .96rem; color: #66727A; margin-bottom: 18px; }
-        .card a { color: #C87535; font-weight: 800; text-decoration: none; font-size: .92rem; display: inline-flex; align-items: center; gap: 5px; }
-        .card a:hover { color: #A95F28; text-decoration: underline; text-underline-offset: 4px; }
-        .ai-box {
-            position: relative;
-            background: #FFF8F1;
-            border: 1px solid #F1DCCB;
-            border-left: 5px solid #E89A55;
-            padding: clamp(24px, 4vw, 34px);
-            border-radius: 18px;
-            margin-bottom: 58px;
-            box-shadow: 0 8px 24px rgba(38,50,56,.04);
-        }
-        .ai-box h2 { font-size: 1.42rem; color: #263238; margin-bottom: 9px; letter-spacing: -.35px; }
-        .ai-box p { color: #66727A; }
-        table {
-            width: 100%;
-            border-collapse: separate;
-            border-spacing: 0;
-            background: #FFFFFF !important;
+            background: var(--card);
+            border: 1.5px solid var(--line);
             border-radius: 16px;
-            overflow: hidden;
-            margin: 24px 0 64px;
-            border: 1px solid #F1DCCB;
-            box-shadow: 0 10px 30px rgba(38,50,56,.06);
+            padding: 28px 22px;
+            transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+            box-shadow: var(--shadow);
         }
-        th, td { padding: 17px 18px; text-align: left; border-bottom: 1px solid #F1DCCB; font-size: .94rem; }
-        th { background: #FFF7F0; color: #263238; font-weight: 800; }
-        tr:last-child td { border-bottom: 0; }
-        tbody tr { transition: background .2s ease; }
-        tbody tr:hover { background: #FFFCF9; }
-        .faq-item {
-            background: #FFFFFF !important;
-            padding: 23px 25px;
-            border-radius: 16px;
-            border: 1px solid #F1DCCB;
-            margin-bottom: 15px;
-            box-shadow: 0 5px 18px rgba(38,50,56,.035);
-            transition: border-color .2s ease, transform .2s ease;
-        }
-        .faq-item:hover { border-color: #EFB783; transform: translateX(3px); }
-        .faq-item h3 { font-size: 1.06rem; margin-bottom: 7px; color: #263238; font-weight: 800; }
-        .faq-item p { color: #66727A; }
+        .card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); border-color: var(--accent); }
+        .card h3 { font-size: 1.1rem; margin-bottom: 8px; color: var(--primary); }
+        .card p { color: var(--muted); font-size: .92rem; line-height: 1.6; }
+        .card a { display: inline-block; margin-top: 12px; font-weight: 700; font-size: .88rem; color: var(--accent); }
+        .card a:hover { color: #A95F28; }
+
+        table { width: 100%; border-collapse: collapse; margin: 24px 0; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+        th { background: var(--primary); color: #FFFFFF; padding: 14px 16px; text-align: left; font-weight: 700; font-size: .9rem; }
+        td { padding: 13px 16px; border-bottom: 1px solid var(--line); font-size: .92rem; }
+        tr:nth-child(even) td { background: #FFF9F4; }
+
+        .faq-item { margin-bottom: 22px; padding: 22px; background: #FFFFFF; border: 1.5px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+        .faq-item h3 { font-size: 1rem; margin-bottom: 8px; color: var(--primary); }
+        .faq-item p { color: var(--muted); font-size: .92rem; }
+
         footer {
             background: #FFFFFF !important;
             color: #66727A;
@@ -345,22 +257,22 @@
             <div class="card">
                 <h3>Dukan &amp; Kiryana Store</h3>
                 <p>Dukan ka hisab kitab, udhaar khata, stock control aur thermal billing.</p>
-                <a href="/dukan-hisab-kitab-software/">Learn More</a>
+                <a href="dukan-hisab-kitab-software.html">Learn More</a>
             </div>
             <div class="card">
                 <h3>Restaurant &amp; Fast Food</h3>
                 <p>KOT kitchen display, table management aur fast billing.</p>
-                <a href="/restaurant-fast-food-pos/">Learn More</a>
+                <a href="restaurant-fast-food-pos.html">Learn More</a>
             </div>
             <div class="card">
                 <h3>Pharmacy &amp; Medical Store</h3>
                 <p>Expiry management, batch tracking aur medical store billing.</p>
-                <a href="/pharmacy-medical-store-pos/">Learn More</a>
+                <a href="pharmacy-medical-store-pos.html">Learn More</a>
             </div>
             <div class="card">
                 <h3>Retail, Garments &amp; Mobile</h3>
                 <p>Barcode, IMEI tracking aur retail garments billing.</p>
-                <a href="/retail-garments-mobile-pos/">Learn More</a>
+                <a href="retail-garments-mobile-pos.html">Learn More</a>
             </div>
         </div>
     </section>
@@ -417,16 +329,16 @@
         </div>
         <div>
             <h4>Business POS Pages</h4>
-            <a href="/dukan-hisab-kitab-software/">Dukan &amp; Kiryana Store Software</a>
-            <a href="/restaurant-fast-food-pos/">Restaurant &amp; Fast Food POS</a>
-            <a href="/pharmacy-medical-store-pos/">Pharmacy &amp; Medical Store POS</a>
-            <a href="/retail-garments-mobile-pos/">Retail, Garments &amp; Mobile IMEI POS</a>
+            <a href="dukan-hisab-kitab-software.html">Dukan &amp; Kiryana Store Software</a>
+            <a href="restaurant-fast-food-pos.html">Restaurant &amp; Fast Food POS</a>
+            <a href="pharmacy-medical-store-pos.html">Pharmacy &amp; Medical Store POS</a>
+            <a href="retail-garments-mobile-pos.html">Retail, Garments &amp; Mobile IMEI POS</a>
         </div>
         <div>
             <h4>Tax &amp; Hardware</h4>
-            <a href="/fbr-pra-kpra-srb-pos/">FBR / PRA / KPRA / SRB POS</a>
-            <a href="/pos-hardware-machine-price-pakistan/">POS Machine &amp; Printer Price</a>
-            <a href="/service-business-pos/">Salon, Gym, Tailor &amp; Laundry POS</a>
+            <a href="fbr-pra-kpra-srb-pos.html">FBR / PRA / KPRA / SRB POS</a>
+            <a href="pos-hardware-machine-price-pakistan.html">POS Machine &amp; Printer Price</a>
+            <a href="service-business-pos.html">Salon, Gym, Tailor &amp; Laundry POS</a>
         </div>
     </div>
     <p style="text-align: center; font-size: 0.9rem; margin-bottom: 10px;">
